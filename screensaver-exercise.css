@@ -1,0 +1,214 @@
+/* ================= Background ================= */
+
+body{
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: url("background.JPG") center center no-repeat;
+  background-size: cover;
+}
+
+input{
+  display: none;
+}
+
+
+img{
+  position: absolute;
+  cursor: pointer;
+  transition: all 1s ease;
+  opacity: 70%;
+}
+
+
+/* turtle */
+
+.turtle{
+  width: 120px;
+  bottom: 20px;
+  right: 20px;
+  z-index: 2;
+}
+
+/* turtle movement */
+#turtleToggle:checked + label .turtle{
+  transform: translate(-80vw, -80vh);
+  transition-duration: 6s;
+}
+
+
+/* spin */
+
+@keyframes spin{
+  from{ transform: rotate(0deg); }
+  to{ transform: rotate(360deg); }
+}
+
+/* flowers spin */
+#flower1:checked + label .flower,
+#flower2:checked + label .flower,
+#flower3:checked + label .flower,
+#flower4:checked + label .flower{
+  animation: spin 2s linear infinite;
+}
+
+/* seal spin */
+#sealToggle:checked + label .seal{
+  animation: spin 2s linear infinite;
+}
+
+
+/* leaf enlarge */
+@keyframes grow{
+  0%{ transform: scale(1); }
+  50%{ transform: scale(1.8); }
+  100%{ transform: scale(1); }
+}
+
+#leaf1:checked + label .leaf,
+#leaf2:checked + label .leaf,
+#leaf3:checked + label .leaf{
+  animation: grow 0.6s ease;
+}
+
+
+
+.flower{
+     width: 90px; 
+     z-index: 3;
+}
+
+.f1{ width: 6em; top: 10%; left: 10%; }
+.f2{ width: 10em; top: 20%; right: 15%; }
+.f3{ width: 7em; bottom: 25%; left: 30%; }
+.f4{ width: 4em; bottom: 10%; right: 20%; }
+
+.seal{
+  width: 350px;
+  top: 60%;
+  left: 30%;
+  z-index: 1;
+}
+
+.leaf{
+    z-index: 4;
+}
+
+.l1{ width: 8em; top: 40%; left: 15%; }
+.l2{ width: 10em; top: 30%; right: 10%; }
+.l3{ width: 15em; bottom: 15%; left: 65%; }
+
+
+.hint{
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+
+  font-family: sans-serif;
+  font-size: 0.8em;
+  letter-spacing: 0.08em;
+
+  color: rgb(0, 0, 0);
+  opacity: 0.7;
+
+  pointer-events: none; /* 不影响点击图片 */
+  z-index: 10000;
+}
+
+
+
+
+@media (min-width: 1440px){
+
+.turtle{ width: 8vw; }
+
+.flower{ width: 6vw; }
+.f2{ width: 8vw; }
+.f3{ width: 5vw; }
+.f4{ width: 4vw; }
+
+.seal{ width: 22vw; }
+
+.leaf{ width: 7vw; }
+.l2{ width: 9vw; }
+.l3{ width: 12vw; }
+
+.hint{
+  font-size: 1vw;
+}
+}
+
+@media (max-width: 1439px) and (min-width: 1024px){
+
+.turtle{ width: 10vw; }
+
+.flower{ width: 7vw; }
+.f2{ width: 9vw; }
+.f3{ width: 6vw; }
+.f4{ width: 5vw; }
+
+.seal{ width: 28vw; }
+
+.leaf{ width: 9vw; }
+.l2{ width: 11vw; }
+.l3{ width: 14vw; }
+
+.hint{
+  font-size: 1.2vw;
+}
+
+}
+
+@media (max-width: 1023px) and (min-width: 768px){
+
+.turtle{
+  width: 14vw;
+  bottom: 5%;
+  right: 5%;
+}
+
+.flower{ width: 10vw; }
+.f2{ width: 12vw; }
+
+.seal{
+  width: 40vw;
+  top: 40%;
+  left: 25%;
+}
+
+.leaf{ width: 12vw; }
+.l3{ width: 16vw; }
+
+.hint{
+  font-size: 2vw;
+}
+
+}
+
+@media (max-width: 767px){
+
+.turtle{
+  width: 20vw;
+  bottom: 5%;
+  right: 5%;
+}
+
+.flower{ width: 15vw; }
+.f2{ width: 18vw; }
+.f4{ width: 10vw; }
+
+.seal{
+  width: 60vw;
+  top: 30%;
+  left: 20%;
+}
+
+.leaf{ width: 18vw; }
+
+.hint{
+  font-size: 2vw;
+  bottom: 15px;
+  left: 15px;
+}
+
+}
